@@ -1,0 +1,28 @@
+<section class="section projects" id="projects" aria-labelledby="projects-title">
+  <div class="section__container">
+    <header class="section__header">
+      <p class="section__label">04. Projets</p>
+      <h2 class="section__title" id="projects-title">Projets réalisés</h2>
+    </header>
+
+    <div class="projects__grid">
+      @for (project of projects; track project.name; let i = $index) {
+        <article class="projects__card" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="projects__card-top">
+            <span class="projects__icon" aria-hidden="true">{{ project.icon }}</span>
+            <span class="projects__number">0{{ i + 1 }}</span>
+          </div>
+
+          <h3 class="projects__name">{{ project.name }}</h3>
+          <p class="projects__desc">{{ project.description }}</p>
+
+          <div class="projects__tags" aria-label="Technologies">
+            @for (tag of project.tags; track tag) {
+              <span class="projects__tag">{{ tag }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

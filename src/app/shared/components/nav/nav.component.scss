@@ -1,0 +1,184 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+
+  &--scrolled {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  &__logo {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--color-white);
+    padding: var(--space-2) 0;
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+
+    &:hover { color: var(--color-red); }
+    &:focus-visible {
+      outline: 2px solid var(--color-red);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__logo-bracket {
+    color: var(--color-red);
+  }
+
+  &__logo-name {
+    color: var(--color-white);
+    margin: 0 var(--space-1);
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin-left: auto;
+
+    @media (max-width: 768px) { display: none; }
+  }
+
+  &__link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    transition: color var(--transition-fast), background var(--transition-fast);
+
+    &:hover {
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-red);
+      outline-offset: 2px;
+    }
+  }
+
+  &__cta {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-red) !important;
+    border: 1px solid var(--color-red);
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast), color var(--transition-fast);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-red);
+      color: var(--color-white) !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-red);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) { display: none; }
+  }
+
+  // ─── Hamburger ──────────────────────────────────────────────────────────────
+  &__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    margin-left: auto;
+
+    @media (max-width: 768px) { display: flex; }
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: transform var(--transition-base), opacity var(--transition-base);
+    }
+
+    &--open {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-red);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  // ─── Mobile menu ────────────────────────────────────────────────────────────
+  &__mobile {
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+    animation: fadeIn 200ms ease;
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+  }
+
+  &__mobile-link {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    transition: color var(--transition-fast), background var(--transition-fast);
+
+    &:hover {
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}

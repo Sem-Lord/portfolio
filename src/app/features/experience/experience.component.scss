@@ -1,0 +1,201 @@
+.experience {
+  &__timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    // Vertical line
+    &::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        var(--color-red) 0%,
+        var(--color-border) 100%
+      );
+
+      @media (min-width: 640px) { left: 15px; }
+    }
+  }
+
+  &__item {
+    position: relative;
+    padding-left: var(--space-10);
+    padding-bottom: var(--space-8);
+
+    @media (min-width: 640px) { padding-left: var(--space-12); }
+
+    &:last-child { padding-bottom: 0; }
+  }
+
+  // ─── Timeline dot ─────────────────────────────────────────────────────────
+  &__dot {
+    position: absolute;
+    left: 4px;
+    top: 22px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    transition: border-color var(--transition-base);
+    z-index: 1;
+
+    @media (min-width: 640px) {
+      left: 8px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .experience__item--current & {
+      border-color: var(--color-red);
+      background: var(--color-red);
+    }
+
+    .experience__item--open & {
+      border-color: var(--color-red);
+    }
+  }
+
+  &__dot-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--color-red);
+    animation: pulse-glow 2s infinite;
+  }
+
+  // ─── Card header ──────────────────────────────────────────────────────────
+  &__header {
+    width: 100%;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+
+    &:hover,
+    .experience__item--open & {
+      border-color: var(--color-red);
+      box-shadow: var(--shadow-card);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-red);
+      outline-offset: 2px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  &__period {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  &__badge-current {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-red);
+    border: 1px solid var(--color-red);
+    padding: 1px var(--space-2);
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: var(--space-1);
+  }
+
+  &__company {
+    font-size: var(--font-size-sm);
+    color: var(--color-red);
+    font-weight: 600;
+  }
+
+  &__location {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  &__chevron {
+    position: absolute;
+    top: var(--space-6);
+    right: var(--space-6);
+    color: var(--color-text-faint);
+    font-size: var(--font-size-xs);
+    transition: transform var(--transition-base), color var(--transition-base);
+
+    .experience__item--open & {
+      transform: rotate(180deg);
+      color: var(--color-red);
+    }
+  }
+
+  // ─── Card body ────────────────────────────────────────────────────────────
+  &__body {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-red);
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: var(--space-6);
+    animation: fadeInUp 0.25s ease both;
+  }
+
+  &__bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  &__bullet {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    padding-left: var(--space-5);
+    position: relative;
+    line-height: 1.6;
+
+    &::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-red);
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &__tech {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-red);
+    background: var(--color-red-glow);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+}

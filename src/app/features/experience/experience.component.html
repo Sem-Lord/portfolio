@@ -1,0 +1,64 @@
+<section class="section experience" id="experience" aria-labelledby="exp-title">
+  <div class="section__container">
+    <header class="section__header">
+      <p class="section__label">02. Expériences</p>
+      <h2 class="section__title" id="exp-title">Parcours professionnel</h2>
+    </header>
+
+    <div class="experience__timeline" role="list">
+      @for (exp of experiences; track exp.company; let i = $index) {
+        <article
+          class="experience__item"
+          [class.experience__item--open]="isOpen(i)"
+          [class.experience__item--current]="exp.current"
+          role="listitem"
+        >
+          <!-- Timeline dot -->
+          <div class="experience__dot" aria-hidden="true">
+            @if (exp.current) {
+              <span class="experience__dot-pulse"></span>
+            }
+          </div>
+
+          <!-- Card header -->
+          <button
+            class="experience__header"
+            (click)="toggle(i)"
+            [attr.aria-expanded]="isOpen(i)"
+            [attr.aria-controls]="'exp-body-' + i"
+          >
+            <div class="experience__meta">
+              <span class="experience__period">{{ exp.period }}</span>
+              @if (exp.current) {
+                <span class="experience__badge-current">Poste actuel</span>
+              }
+            </div>
+            <h3 class="experience__title">{{ exp.title }}</h3>
+            <p class="experience__company">
+              {{ exp.company }}
+              <span class="experience__location">— {{ exp.location }}</span>
+            </p>
+            <span class="experience__chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <!-- Card body -->
+          @if (isOpen(i)) {
+            <div class="experience__body" [id]="'exp-body-' + i" role="region">
+              <ul class="experience__bullets" aria-label="Responsabilités">
+                @for (bullet of exp.bullets; track bullet) {
+                  <li class="experience__bullet">{{ bullet }}</li>
+                }
+              </ul>
+
+              <div class="experience__stack" aria-label="Technologies utilisées">
+                @for (tech of exp.stack; track tech) {
+                  <span class="experience__tech">{{ tech }}</span>
+                }
+              </div>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

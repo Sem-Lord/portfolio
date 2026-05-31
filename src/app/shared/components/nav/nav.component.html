@@ -1,0 +1,58 @@
+<nav class="nav" [class.nav--scrolled]="isScrolled()">
+  <div class="nav__container">
+    <!-- Logo -->
+    <button class="nav__logo" (click)="scrollTo('hero')" aria-label="Retour en haut">
+      <span class="nav__logo-bracket">&lt;</span>
+      <span class="nav__logo-name">SLF</span>
+      <span class="nav__logo-bracket">/&gt;</span>
+    </button>
+
+    <!-- Desktop links -->
+    <ul class="nav__links" role="list">
+      @for (link of navLinks; track link.anchor) {
+        <li>
+          <button class="nav__link" (click)="scrollTo(link.anchor)">
+            {{ link.label }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- CTA -->
+    <a
+      class="nav__cta"
+      href="mailto:semfanou@gmail.com"
+      aria-label="Me contacter par email"
+    >
+      Me contacter
+    </a>
+
+    <!-- Hamburger -->
+    <button
+      class="nav__burger"
+      [class.nav__burger--open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Menu mobile"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (isMenuOpen()) {
+    <div class="nav__mobile">
+      <ul role="list">
+        @for (link of navLinks; track link.anchor) {
+          <li>
+            <button class="nav__mobile-link" (click)="scrollTo(link.anchor)">
+              {{ link.label }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</nav>

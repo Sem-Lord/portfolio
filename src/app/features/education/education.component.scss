@@ -1,0 +1,116 @@
+.education {
+  background: var(--color-bg-secondary);
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+
+    @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+  }
+
+  &__subtitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-6);
+  }
+
+  // ─── Degrees ─────────────────────────────────────────────────────────────
+  &__degrees {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__degree {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-red);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: var(--space-6);
+    transition: box-shadow var(--transition-base);
+
+    &:hover { box-shadow: var(--shadow-card); }
+  }
+
+  &__period {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-red);
+    display: block;
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.05em;
+  }
+
+  &__degree-title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: var(--space-1);
+  }
+
+  &__school {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  // ─── Certificates ─────────────────────────────────────────────────────────
+  &__certs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  &__cert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+
+    &:hover {
+      border-color: rgba(230, 57, 70, 0.35);
+      transform: translateX(4px);
+    }
+  }
+
+  &__cert-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--color-red);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  &__cert-title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: var(--space-1);
+  }
+
+  &__cert-issuer {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+  }
+}

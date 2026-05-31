@@ -1,0 +1,62 @@
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="section__container">
+    <header class="section__header">
+      <p class="section__label">01. À propos</p>
+      <h2 class="section__title" id="about-title">Qui suis-je ?</h2>
+    </header>
+
+    <div class="about__layout">
+      <!-- Text block -->
+      <div class="about__text">
+        <p class="about__intro">
+          Développeur <strong>FullStack Java / Angular</strong> avec plus de 4 ans
+          d'expérience en production, je conçois et maintiens des applications web
+          robustes dans des environnements exigeants.
+        </p>
+        <p class="about__body">
+          Actuellement chez <span class="about__highlight">Hub One — ADP</span>,
+          je travaille sur 7 applications en production avec une architecture
+          microservices, Apache Kafka, et une rigueur CI/CD (GitLab, Jenkins, SonarQube).
+        </p>
+        <p class="about__body">
+          Diplômé d'un <span class="about__highlight">Mastère CTO & Tech Lead</span>
+          à HETIC, j'applique quotidiennement les pratiques TDD, Clean Code et
+          les méthodologies Agile pour livrer un code de qualité.
+        </p>
+
+        <!-- Traits -->
+        <ul class="about__traits" aria-label="Qualités professionnelles">
+          @for (trait of traits; track trait.label) {
+            <li class="about__trait">
+              <span class="about__trait-icon" aria-hidden="true">{{ trait.icon }}</span>
+              {{ trait.label }}
+            </li>
+          }
+        </ul>
+
+        <div class="about__langs">
+          <div class="about__lang">
+            <span class="about__lang-flag">🇫🇷</span>
+            <span class="about__lang-name">Français</span>
+            <span class="about__lang-level">Langue maternelle</span>
+          </div>
+          <div class="about__lang">
+            <span class="about__lang-flag">🇬🇧</span>
+            <span class="about__lang-name">Anglais</span>
+            <span class="about__lang-level">Niveau professionnel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="about__stats" aria-label="Chiffres clés">
+        @for (stat of highlights; track stat.label) {
+          <div class="about__stat">
+            <span class="about__stat-value">{{ stat.value }}</span>
+            <span class="about__stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

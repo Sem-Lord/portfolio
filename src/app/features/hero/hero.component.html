@@ -1,0 +1,50 @@
+<section class="hero" id="hero" aria-label="Introduction">
+  <!-- Background grid -->
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <!-- Red glow blob -->
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="hero__label">
+      <span class="hero__label-dot"></span>
+      Disponible pour de nouvelles opportunités
+    </p>
+
+    <h1 class="hero__name">
+      <span class="hero__name-first">Sem-Lord</span>
+      <span class="hero__name-last">FANOU</span>
+    </h1>
+
+    <div class="hero__typed" aria-live="polite" aria-label="Rôle actuel">
+      <span class="hero__typed-text">{{ displayedText() }}</span>
+      <span class="hero__cursor" aria-hidden="true">|</span>
+    </div>
+
+    <p class="hero__desc">
+      Développeur FullStack passionné, spécialisé Java / Spring Boot &amp; Angular.
+      <br class="hero__br">
+      4+ ans d'expérience en production — microservices, CI/CD, TDD.
+    </p>
+
+    <div class="hero__actions">
+      <button class="hero__btn hero__btn--primary" (click)="scrollToContact()">
+        Me contacter
+      </button>
+      <button class="hero__btn hero__btn--secondary" (click)="scrollToAbout()">
+        Voir mon profil
+      </button>
+    </div>
+
+    <div class="hero__badges" aria-label="Technologies clés">
+      @for (badge of ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Docker', 'Kafka']; track badge) {
+        <span class="hero__badge">{{ badge }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <button class="hero__scroll" (click)="scrollToAbout()" aria-label="Défiler vers le bas">
+    <div class="hero__scroll-wheel"></div>
+  </button>
+</section>

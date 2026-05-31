@@ -1,0 +1,53 @@
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <div class="section__container">
+    <header class="section__header">
+      <p class="section__label">03. Compétences</p>
+      <h2 class="section__title" id="skills-title">Stack technique</h2>
+    </header>
+
+    <div class="skills__grid">
+      @for (group of skillGroups; track group.category) {
+        <div class="skills__group">
+          <h3 class="skills__category">
+            <span class="skills__category-icon" aria-hidden="true">{{ group.icon }}</span>
+            {{ group.category }}
+          </h3>
+
+          <ul class="skills__list" role="list">
+            @for (skill of group.skills; track skill.name) {
+              <li class="skills__item">
+                <div class="skills__item-header">
+                  <span class="skills__name">{{ skill.name }}</span>
+                  <span class="skills__level-label">{{ skill.level }}%</span>
+                </div>
+                <div
+                  class="skills__bar"
+                  role="progressbar"
+                  [attr.aria-valuenow]="skill.level"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="skill.name + ' — ' + skill.level + '%'"
+                >
+                  <div
+                    class="skills__fill"
+                    [style.width]="animated() ? skill.level + '%' : '0%'"
+                  ></div>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <!-- DevOps tags -->
+    <div class="skills__devops">
+      <h3 class="skills__devops-title">DevOps & Outils</h3>
+      <div class="skills__tags" aria-label="Outils DevOps">
+        @for (tool of ['Kubernetes', 'Docker', 'GitLab CI/CD', 'Jenkins', 'ArgoCD', 'Ansible', 'K3s', 'Scaleway', 'SonarQube', 'Figma', 'Adobe XD', 'Jira', 'Git', 'Trello', 'Okta', 'Matomo']; track tool) {
+          <span class="skills__tag">{{ tool }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>
